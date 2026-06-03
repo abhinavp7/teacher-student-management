@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4f46e5,#2563eb);
+        }
+
+        .login-container{
+            width:400px;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:10px;
+            font-size:40px;
+        }
+
+        h2{
+            text-align:center;
+            color:#1f2937;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#6b7280;
+            margin-bottom:30px;
+            font-size:14px;
+        }
+
+        form p{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:6px;
+            font-weight:600;
+            color:#374151;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+            font-size:14px;
+            transition:0.3s;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2563eb;
+            box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .error{
+            background:#fee2e2;
+            color:#dc2626;
+            padding:10px;
+            border-radius:8px;
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+        .footer{
+            margin-top:20px;
+            text-align:center;
+            color:#6b7280;
+            font-size:13px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="logo">🎓</div>
+
+    <h2>Teacher Portal</h2>
+
+    <p class="subtitle">
+        Sign in to manage your students
+    </p>
+
+    {% if form.errors %}
+        <div class="error">
+            Invalid username or password
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Login
+        </button>
+    </form>
+
+    <div class="footer">
+        Student Management System
+    </div>
+
+</div>
+
+</body>
+</html>
